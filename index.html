@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Quest - Aprenda HTML do Zero!</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #f7971e, #ffd200);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .xp-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .xp-label { font-size: 0.85rem; color: #ffd200; font-weight: 700; }
+
+  .xp-bar {
+    width: 180px;
+    height: 12px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f7971e, #ffd200);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  .xp-text { font-size: 0.8rem; color: #ccc; }
+
+  .nivel {
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+    color: #000;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 15px;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(90deg, #f7971e, #ffd200);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: #bbb;
+    max-width: 500px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+  }
+
+  .btn-start {
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+    color: #000;
+    font-weight: 800;
+    font-size: 1.1rem;
+    padding: 15px 40px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 5px 25px rgba(247,151,30,0.4);
+  }
+
+  .btn-start:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(247,151,30,0.6);
+  }
+
+  /* ===== TRILHA ===== */
+  .trail-section {
+    padding: 20px 20px 40px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .trail-section h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    color: #ffd200;
+  }
+
+  .trail {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    position: relative;
+  }
+
+  .trail::before {
+    content: '';
+    position: absolute;
+    left: 35px;
+    top: 40px;
+    bottom: 40px;
+    width: 3px;
+    background: linear-gradient(to bottom, #f7971e, #302b63);
+    z-index: 0;
+  }
+
+  .lesson-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+  }
+
+  .lesson-card:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateX(5px);
+    border-color: rgba(247,151,30,0.5);
+  }
+
+  .lesson-card.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .lesson-card.locked:hover {
+    transform: none;
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  .lesson-card.completed {
+    border-color: rgba(100,255,100,0.4);
+    background: rgba(100,255,100,0.05);
+  }
+
+  .lesson-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    background: rgba(247,151,30,0.15);
+    border: 2px solid rgba(247,151,30,0.4);
+  }
+
+  .lesson-card.completed .lesson-icon {
+    background: rgba(100,255,100,0.2);
+    border-color: rgba(100,255,100,0.6);
+  }
+
+  .lesson-card.locked .lesson-icon {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.1);
+    font-size: 1.4rem;
+  }
+
+  .lesson-info h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .lesson-info p {
+    font-size: 0.85rem;
+    color: #999;
+  }
+
+  .lesson-badge {
+    margin-left: auto;
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .badge-free { background: rgba(247,151,30,0.2); color: #ffd200; }
+  .badge-done { background: rgba(100,255,100,0.2); color: #90ff90; }
+  .badge-locked { background: rgba(255,255,255,0.05); color: #666; }
+
+  /* ===== MODAL AULA ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: #1a1a2e;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    position: relative;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+  }
+
+  .modal-header h2 { font-size: 1.4rem; color: #ffd200; }
+
+  .btn-close {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .btn-close:hover { background: rgba(255,100,100,0.3); }
+
+  /* ===== ABAS DA AULA ===== */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 0;
+  }
+
+  .tab {
+    padding: 10px 18px;
+    border: none;
+    background: transparent;
+    color: #999;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+  }
+
+  .tab.active {
+    color: #ffd200;
+    border-bottom-color: #ffd200;
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ===== CONTEÚDO DA AULA ===== */
+  .lesson-content p {
+    line-height: 1.7;
+    color: #ccc;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+  }
+
+  .lesson-content h3 {
+    color: #ffd200;
+    margin: 20px 0 10px;
+    font-size: 1.05rem;
+  }
+
+  .tip-box {
+    background: rgba(247,151,30,0.1);
+    border-left: 3px solid #ffd200;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 15px 0;
+    font-size: 0.9rem;
+    color: #ddd;
+  }
+
+  .tip-box strong { color: #ffd200; }
+
+  /* ===== EDITOR DE CÓDIGO ===== */
+  .editor-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+
+  @media (max-width: 600px) {
+    .editor-area { grid-template-columns: 1fr; }
+  }
+
+  .editor-panel h4, .preview-panel h4 {
+    font-size: 0.85rem;
+    color: #999;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .code-editor {
+    width: 100%;
+    height: 220px;
+    background: #0d0d1a;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    color: #7ec8e3;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    padding: 14px;
+    resize: vertical;
+    outline: none;
+    line-height: 1.6;
+    transition: border-color 0.2s;
+  }
+
+  .code-editor:focus { border-color: rgba(247,151,30,0.5); }
+
+  .preview-frame {
+    width: 100%;
+    height: 220px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .btn-run {
+    margin-top: 12px;
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+    color: #000;
+    font-weight: 800;
+    padding: 10px 28px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-run:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(247,151,30,0.5);
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-question {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #fff;
+    line-height: 1.5;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .quiz-option {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #ccc;
+    text-align: left;
+    transition: all 0.2s;
+    width: 100%;
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    border-color: rgba(247,151,30,0.5);
+    background: rgba(247,151,30,0.08);
+    color: #fff;
+  }
+
+  .quiz-option.correct {
+    border-color: rgba(100,255,100,0.7);
+    background: rgba(100,255,100,0.1);
+    color: #90ff90;
+  }
+
+  .quiz-option.wrong {
+    border-color: rgba(255,80,80,0.7);
+    background: rgba(255,80,80,0.1);
+    color: #ff9090;
+  }
+
+  .quiz-feedback {
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    display: none;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(100,255,100,0.1); border: 1px solid rgba(100,255,100,0.3); color: #90ff90; }
+  .quiz-feedback.err { background: rgba(255,80,80,0.1); border: 1px solid rgba(255,80,80,0.3); color: #ff9090; }
+
+  .btn-next-quiz {
+    background: linear-gradient(135deg, #302b63, #24243e);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    display: none;
+  }
+
+  .btn-next-quiz.show { display: inline-block; }
+  .btn-next-quiz:hover { background: rgba(247,151,30,0.2); border-color: rgba(247,151,30,0.5); }
+
+  /* ===== CONQUISTAS ===== */
+  .achievements-section {
+    padding: 20px 20px 60px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .achievements-section h2 {
+    text-align: center;
+    font-size: 1.4rem;
+    color: #ffd200;
+    margin-bottom: 20px;
+  }
+
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 12px;
+  }
+
+  .achievement {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 18px 10px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .achievement.unlocked {
+    background: rgba(247,151,30,0.1);
+    border-color: rgba(247,151,30,0.4);
+  }
+
+  .achievement .ach-icon { font-size: 2.2rem; margin-bottom: 8px; filter: grayscale(1); }
+  .achievement.unlocked .ach-icon { filter: none; }
+  .achievement .ach-name { font-size: 0.8rem; color: #777; }
+  .achievement.unlocked .ach-name { color: #ffd200; font-weight: 700; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+    color: #000;
+    font-weight: 800;
+    padding: 14px 24px;
+    border-radius: 50px;
+    z-index: 9999;
+    font-size: 0.95rem;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    pointer-events: none;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ===== PROGRESSO GERAL ===== */
+  .progress-section {
+    max-width: 800px;
+    margin: 0 auto 20px;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .progress-section p { font-size: 0.9rem; color: #999; margin-bottom: 8px; }
+
+  .progress-bar-big {
+    height: 16px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill-big {
+    height: 100%;
+    background: linear-gradient(90deg, #f7971e, #ffd200);
+    border-radius: 10px;
+    transition: width 0.7s ease;
+    width: 0%;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+  ::-webkit-scrollbar-thumb { background: rgba(247,151,30,0.4); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">⚡ HTML Quest</div>
+  <div class="xp-bar-container">
+    <span class="nivel" id="nivelLabel">Nível 1</span>
+    <div>
+      <div class="xp-label">XP</div>
+      <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
+    </div>
+    <span class="xp-text" id="xpText">0 / 100</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Aprenda <span>HTML</span> como um<br>desenvolvedor de verdade!</h1>
+  <p>Aulas divertidas, desafios de código e conquistas para você dominar o básico do desenvolvimento web.</p>
+  <button class="btn-start" onclick="scrollToTrail()">🚀 Começar Agora</button>
+</section>
+
+<!-- PROGRESSO GERAL -->
+<div class="progress-section">
+  <p id="progressText">0 de 5 aulas concluídas</p>
+  <div class="progress-bar-big"><div class="progress-fill-big" id="progressFill"></div></div>
+</div>
+
+<!-- TRILHA -->
+<section class="trail-section" id="trilha">
+  <h2>📚 Trilha de Aprendizado</h2>
+  <div class="trail" id="trailContainer"></div>
+</section>
+
+<!-- CONQUISTAS -->
+<section class="achievements-section">
+  <h2>🏆 Conquistas</h2>
+  <div class="achievements-grid" id="achievementsGrid"></div>
+</section>
+
+<!-- MODAL AULA -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent">
+    <div class="modal-header">
+      <h2 id="modalTitle">Título da Aula</h2>
+      <button class="btn-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('teoria', this)">📖 Teoria</button>
+      <button class="tab" onclick="switchTab('pratica', this)">💻 Praticar</button>
+      <button class="tab" onclick="switchTab('quiz', this)">🎯 Quiz</button>
+    </div>
+    <div class="tab-content active" id="tab-teoria"></div>
+    <div class="tab-content" id="tab-pratica"></div>
+    <div class="tab-content" id="tab-quiz"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== DADOS =====================
+const lessons = [
+  {
+    id: 0,
+    icon: '🌐',
+    title: 'O que é HTML?',
+    desc: 'Entenda o básico e o que HTML significa',
+    xp: 20,
+    teoria: `
+      <div class="lesson-content">
+        <p>HTML significa <strong>HyperText Markup Language</strong> — em português, <em>Linguagem de Marcação de Hipertexto</em>. É o código que diz ao navegador (como o Chrome) o que mostrar na tela.</p>
+        <h3>🔧 Como funciona?</h3>
+        <p>Imagine que você está montando uma casa. O HTML é a estrutura: as paredes, o telhado e as janelas. O CSS seria a pintura e decoração, e o JavaScript seria tudo que se move e interage.</p>
+        <h3>🏷️ O que são tags?</h3>
+        <p>HTML usa <strong>tags</strong> para marcar o conteúdo. Uma tag tem abertura e fechamento:</p>
+        <div class="tip-box"><strong>Exemplo:</strong> <p>Olá, mundo!</p><br>A tag <p> indica um parágrafo. O conteúdo fica entre a abertura e o fechamento.</div>
+        <h3>🧱 Estrutura básica</h3>
+        <p>Todo arquivo HTML começa com uma estrutura padrão. Pense nela como o esqueleto do seu site — ela precisa estar sempre lá.</p>
+        <div class="tip-box">
+          <strong>Dica:</strong> O arquivo HTML sempre termina com <strong>.html</strong>. Ex: <em>index.html</em>
+        </div>
+      </div>
+    `,
+    starterCode: `<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n  <title>Meu primeiro site</title>\n</head>\n<body>\n  <h1>Olá, mundo!</h1>\n  <p>Esse é meu primeiro parágrafo.</p>\n</body>\n</html>`,
+    quiz: {
+      questions: [
+        {
+          q: 'O que significa a sigla HTML?',
+          options: ['HyperText Markup Language','High Text Mode Language','HyperTool Maker Language','Hyper Transfer Markup Link'],
+          correct: 0,
+          feedbackOk: '🎉 Certo! HTML = HyperText Markup Language.',
+          feedbackErr: '❌ Não era essa. HTML = HyperText Markup Language.'
+        },
+        {
+          q: 'Como se chama o par de símbolos que envolve os comandos HTML?',
+          options: ['Chaves { }','Colchetes [ ]','Tags < >','Parênteses ( )'],
+          correct: 2,
+          feedbackOk: '✅ Exato! Os comandos HTML ficam dentro de tags < >.',
+          feedbackErr: '❌ Quase! Os comandos ficam dentro de tags como <p>.</p>'
+        }
+      ]
+    }
+  },
+  {
+    id: 1,
+    icon: '📝',
+    title: 'Textos e Títulos',
+    desc: 'Tags h1 a h6, parágrafos e formatação',
+    xp: 25,
+    teoria: `
+      <div class="lesson-content">
+        <p>Para colocar texto no seu site, você usa tags específicas. As mais comuns são os títulos (<strong>h1</strong> até <strong>h6</strong>) e os parágrafos (<strong>p</strong>).</p>
+        <h3>📌 Títulos</h3>
+        <p>O HTML tem 6 níveis de título. O <strong>h1</strong> é o maior e mais importante — use apenas um por página. O <strong>h6</strong> é o menor.</p>
+        <div class="tip-box">
+          <h1>Título Principal</h1><br>
+          <h2>Subtítulo</h2><br>
+          <h3>Seção menor</h3>
+        </div>
+        <h3>📄 Parágrafo</h3>
+        <p>Use a tag <strong><p></strong> para criar parágrafos normais de texto.</p>
+        <h3>✍️ Negrito e Itálico</h3>
+        <p>Para deixar o texto em <strong>negrito</strong>, use <strong><strong></strong>. Para <em>itálico</em>, use <strong><em></strong>.</p>
+        <div class="tip-box">
+          <strong>Dica:</strong> O <strong> não é só estético — ele diz ao navegador que aquela palavra é <em>importante</em>.
+        </div>
+      </div>
+    `,
+    starterCode: `<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n  <title>Textos</title>\n</head>\n<body>\n  <h1>Meu Site</h1>\n  <h2>Sobre mim</h2>\n  <p>Meu nome é <strong>João</strong> e eu estou aprendendo <em>HTML</em>!</p>\n</body>\n</html>`,
+    quiz: {
+      questions: [
+        {
+          q: 'Qual tag cria o título mais importante da página?',
+          options: ['<title>','<h6>','<h1>','<header>'],
+          correct: 2,
+          feedbackOk: '🎉 Isso! O h1 é o título principal.',
+          feedbackErr: '❌ Não! O título principal é o <h1>.'
+        },
+        {
+          q: 'Qual tag deixa o texto em negrito de forma semântica?',
+          options: ['<b>','<bold>','<strong>','<negro>'],
+          correct: 2,
+          feedbackOk: '✅ Perfeito! <strong> é a forma correta e semântica.',
+          feedbackErr: '❌ Usamos <strong> para negrito semântico em HTML moderno.'
+        }
+      ]
+    }
+  },
+  {
+    id: 2,
+    icon: '🔗',
+    title: 'Links e Imagens',
+    desc: 'Tag <a> e <img> para links e fotos',
+    xp: 30,
+    teoria: `
+      <div class="lesson-content">
+        <p>Agora vamos aprender a colocar <strong>links</strong> e <strong>imagens</strong> no site — dois elementos essenciais de qualquer página!</p>
+        <h3>🔗 Links com <a></h3>
+        <p>A tag <strong><a></strong> cria um link. Você usa o atributo <strong>href</strong> para dizer para onde o link vai.</p>
+        <div class="tip-box">
+          <a href="https://google.com">Ir ao Google</a>
+        </div>
+        <p>Para abrir o link em uma nova aba, adicione: <strong>target="_blank"</strong></p>
+        <h3>🖼️ Imagens com <img></h3>
+        <p>A tag <strong><img></strong> não tem fechamento! Ela usa dois atributos principais: <strong>src</strong> (endereço da imagem) e <strong>alt</strong> (descrição para acessibilidade).</p>
+        <div class="tip-box">
+          <img src="foto.jpg" alt="Minha foto">
+        </div>
+        <div class="tip-box">
+          <strong>Dica:</strong> O atributo <strong>alt</strong> é muito importante! Ele aparece quando a imagem não carrega e ajuda pessoas com deficiência visual.
+        </div>
+      </div>
+    `,
+    starterCode: `<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n  <title>Links e Imagens</title>\n</head>\n<body>\n  <h1>Explorando a Web</h1>\n  <p>Visite: <a href="https://google.com" target="_blank">Google</a></p>\n  <img src="https://picsum.photos/300/150" alt="Imagem aleatória">\n</body>\n</html>`,
+    quiz: {
+      questions: [
+        {
+          q: 'Qual atributo da tag <a> define o destino do link?',
+          options: ['src','link','href','url'],
+          correct: 2,
+          feedbackOk: '🎉 Certo! href é o atributo que define o destino.',
+          feedbackErr: '❌ O atributo correto é href. Ex: <a href="...">texto</a>'
+        },
+        {
+          q: 'O que o atributo "alt" faz na tag <img>?',
+          options: ['Define o tamanho','Define a cor','Adiciona descrição acessível','Remove a borda'],
+          correct: 2,
+          feedbackOk: '✅ Exato! alt fornece uma descrição textual da imagem.',
+          feedbackErr: '❌ O alt é a descrição textual da imagem, usada na acessibilidade.'
+        }
+      ]
+    }
+  },
+  {
+    id: 3,
+    icon: '📋',
+    title: 'Listas',
+    desc: 'Listas ordenadas, não-ordenadas e nested',
+    xp: 30,
+    teoria: `
+      <div class="lesson-content">
+        <p>Listas são super úteis para organizar conteúdo! Em HTML temos dois tipos principais.</p>
+        <h3>• Lista Não-Ordenada (ul)</h3>
+        <p>Cria uma lista com marcadores (bolinhas). Use <strong><ul></strong> como container e <strong><li></strong> para cada item.</p>
+        <div class="tip-box">
+          <ul><br>
+          &nbsp;&nbsp;<li>Maçã</li><br>
+          &nbsp;&nbsp;<li>Banana</li><br>
+          </ul>
+        </div>
+        <h3>1. Lista Ordenada (ol)</h3>
+        <p>Cria uma lista numerada automaticamente. Use <strong><ol></strong> no lugar de <ul>.</p>
+        <div class="tip-box">
+          <ol><br>
+          &nbsp;&nbsp;<li>Primeiro passo</li><br>
+          &nbsp;&nbsp;<li>Segundo passo</li><br>
+          </ol>
+        </div>
+        <div class="tip-box">
+          <strong>Dica legal:</strong> Você pode colocar uma lista dentro da outra! Isso se chama <em>lista aninhada</em>.
+        </div>
+      </div>
+    `,
+    starterCode: `<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n  <title>Listas</title>\n</head>\n<body>\n  <h1>Minhas listas</h1>\n  <h2>Frutas favoritas:</h2>\n  <ul>\n    <li>Manga</li>\n    <li>Morango</li>\n    <li>Uva</li>\n  </ul>\n  <h2>Passos para fazer café:</h2>\n  <ol>\n    <li>Ferver a água</li>\n    <li>Colocar o pó</li>\n    <li>Servir na xícara</li>\n  </ol>\n</body>\n</html>`,
+    quiz: {
+      questions: [
+        {
+          q: 'Qual tag cria uma lista com numeração automática?',
+          options: ['<ul>','<list>','<nl>','<ol>'],
+          correct: 3,
+          feedbackOk: '🎉 Isso! ol = Ordered List (lista ordenada).',
+          feedbackErr: '❌ A lista numerada usa <ol> (Ordered List).'
+        },
+        {
+          q: 'Qual tag representa cada item dentro de uma lista?',
+          options: ['<item>','<li>','<it>','<bullet>'],
+          correct: 1,
+          feedbackOk: '✅ Perfeito! <li> = List Item.',
+          feedbackErr: '❌ Cada item de lista usa a tag <li>.'
+        }
+      ]
+    }
+  },
+  {
+    id: 4,
+    icon: '📦',
+    title: 'Divisões e Estrutura',
+    desc: 'div, span, header, main e footer',
+    xp: 40,
+    teoria: `
+      <div class="lesson-content">
+        <p>Para organizar melhor o layout do seu site, o HTML tem tags especiais de estrutura. Elas dividem a página em blocos com significados diferentes.</p>
+        <h3>📦 div e span</h3>
+        <p><strong><div></strong> é um container de bloco — ocupa toda a largura disponível. <strong><span></strong> é inline — fica dentro de um texto sem quebrar a linha.</p>
+        <div class="tip-box">
+          Use <div> para agrupar seções grandes.<br>
+          Use <span> para estilizar palavras dentro de um parágrafo.
+        </div>
+        <h3>🏗️ Tags Semânticas</h3>
+        <p>O HTML moderno tem tags com nomes que descrevem o que elas são. Isso ajuda no SEO (aparecer no Google) e na acessibilidade.</p>
+        <div class="tip-box">
+          <strong><header></strong> — Cabeçalho do site<br>
+          <strong><main></strong> — Conteúdo principal<br>
+          <strong><footer></strong> — Rodapé do site<br>
+          <strong><nav></strong> — Menus de navegação<br>
+          <strong><section></strong> — Seção de conteúdo
+        </div>
+        <p>Pense nas tags semânticas como etiquetas em caixas: fica mais fácil saber o que tem dentro de cada uma!</p>
+      </div>
+    `,
+    starterCode: `<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n  <title>Estrutura</title>\n</head>\n<body>\n  <header>\n    <h1>Meu Site Incrível</h1>\n    <nav>\n      <a href="#">Home</a> |\n      <a href="#">Sobre</a> |\n      <a href="#">Contato</a>\n    </nav>\n  </header>\n  <main>\n    <section>\n      <h2>Bem-vindo!</h2>\n      <p>Este site tem uma <span style="color:blue">estrutura semântica</span> correta.</p>\n    </section>\n  </main>\n  <footer>\n    <p>© 2025 Meu Site</p>\n  </footer>\n</body>\n</html>`,
+    quiz: {
+      questions: [
+        {
+          q: 'Qual tag representa o rodapé de uma página?',
+          options: ['<bottom>','<base>','<footer>','<end>'],
+          correct: 2,
+          feedbackOk: '🎉 Certo! <footer> é o rodapé.',
+          feedbackErr: '❌ O rodapé em HTML usa a tag <footer>.'
+        },
+        {
+          q: 'Qual a diferença entre <div> e <span>?',
+          options: [
+            'Nenhuma diferença',
+            'div é inline, span é bloco',
+            'div é bloco, span é inline',
+            'div é para imagens, span para texto'
+          ],
+          correct: 2,
+          feedbackOk: '✅ Exato! div ocupa linha inteira (bloco), span fica no meio do texto (inline).',
+          feedbackErr: '❌ div é bloco (linha inteira) e span é inline (dentro do texto).'
+        }
+      ]
+    }
+  }
+];
+
+const achievements = [
+  { id: 'first_lesson', icon: '🌟', name: 'Primeira Aula!' },
+  { id: 'coder', icon: '💻', name: 'Codou na Prática' },
+  { id: 'quiz_master', icon: '🎯', name: 'Quiz Master' },
+  { id: 'half_way', icon: '🏅', name: 'Na Metade!' },
+  { id: 'html_hero', icon: '🦸', name: 'HTML Hero' },
+  { id: 'xp_100', icon: '⚡', name: '100 XP!' },
+];
+
+// ===================== ESTADO =====================
+let state = {
+  xp: 0,
+  completedLessons: [],
+  unlockedAchievements: [],
+  runCount: 0,
+  quizCorrects: 0,
+  currentLesson: null,
+  currentQuizIdx: 0,
+  quizAnswered: false
+};
+
+// ===================== INIT =====================
+function init() {
+  renderTrail();
+  renderAchievements();
+  updateXP();
+}
+
+// ===================== TRAIL =====================
+function renderTrail() {
+  const container = document.getElementById('trailContainer');
+  container.innerHTML = '';
+  lessons.forEach((lesson, i) => {
+    const completed = state.completedLessons.includes(lesson.id);
+    const locked = i > 0 && !state.completedLessons.includes(lessons[i-1].id);
+    const card = document.createElement('div');
+    card.className = `lesson-card ${completed ? 'completed' : ''} ${locked ? 'locked' : ''}`;
+    card.onclick = () => locked ? showToast('🔒 Complete a aula anterior primeiro!') : openLesson(lesson);
+    card.innerHTML = `
+      <div class="lesson-icon">${locked ? '🔒' : lesson.icon}</div>
+      <div class="lesson-info">
+        <h3>${lesson.title}</h3>
+        <p>${lesson.desc} • +${lesson.xp} XP</p>
+      </div>
+      <span class="lesson-badge ${completed ? 'badge-done' : locked ? 'badge-locked' : 'badge-free'}">
+        ${completed ? '✅ Feito' : locked ? 'Bloqueado' : '▶ Iniciar'}
+      </span>
+    `;
+    container.appendChild(card);
+  });
+
+  // Atualiza barra de progresso
+  const total = lessons.length;
+  const done = state.completedLessons.length;
+  document.getElementById('progressText').textContent = `${done} de ${total} aulas concluídas`;
+  document.getElementById('progressFill').style.width = `${(done/total)*100}%`;
+}
+
+// ===================== AULA =====================
+function openLesson(lesson) {
+  state.currentLesson = lesson;
+  state.currentQuizIdx = 0;
+  state.quizAnswered = false;
+
+  document.getElementById('modalTitle').textContent = lesson.icon + ' ' + lesson.title;
+
+  // Teoria
+  document.getElementById('tab-teoria').innerHTML = lesson.teoria + `
+    <button class="btn-run" style="margin-top:20px" onclick="switchTab('pratica', document.querySelectorAll('.tab')[1])">💻 Ir para Prática →</button>
+  `;
+
+  // Prática
+  document.getElementById('tab-pratica').innerHTML = `
+    <div class="editor-area">
+      <div class="editor-panel">
+        <h4>✏️ Seu código</h4>
+        <textarea class="code-editor" id="codeEditor">${lesson.starterCode}</textarea>
+      </div>
+      <div class="preview-panel">
+        <h4>👁️ Resultado</h4>
+        <iframe class="preview-frame" id="previewFrame"></iframe>
+      </div>
+    </div>
+    <button class="btn-run" onclick="runCode()">▶ Executar Código</button>
+  `;
+
+  // Quiz
+  renderQuizQuestion();
+
+  // Tabs reset
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===0));
+  document.querySelectorAll('.tab-content').forEach((c,i) => c.classList.toggle('active', i===0));
+
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+}
+
+// ===================== TABS =====================
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// ===================== EDITOR =====================
+function runCode() {
+  const code = document.getElementById('codeEditor').value;
+  const frame = document.getElementById('previewFrame');
+  frame.srcdoc = code;
+  state.runCount++;
+  if(state.runCount === 1) unlockAchievement('coder');
+  showToast('▶ Código executado!');
+}
+
+// ===================== QUIZ =====================
+function renderQuizQuestion() {
+  const lesson = state.currentLesson;
+  const q = lesson.quiz.questions[state.currentQuizIdx];
+  const total = lesson.quiz.questions.length;
+  const container = document.getElementById('tab-quiz');
+
+  container.innerHTML = `
+    <p style="color:#999;font-size:0.85rem;margin-bottom:15px">Pergunta ${state.currentQuizIdx+1} de ${total}</p>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-options" id="quizOptions">
+      ${q.options.map((opt,i) => `
+        <button class="quiz-option" onclick="answerQuiz(${i})">${opt}</button>
+      `).join('')}
+    </div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <button class="btn-next-quiz" id="btnNextQuiz" onclick="nextQuizQuestion()">
+      ${state.currentQuizIdx < total - 1 ? 'Próxima pergunta →' : '🏁 Concluir Aula'}
+    </button>
+  `;
+}
+
+function answerQuiz(idx) {
+  if(state.quizAnswered) return;
+  state.quizAnswered = true;
+  const lesson = state.currentLesson;
+  const q = lesson.quiz.questions[state.currentQuizIdx];
+  const opts = document.querySelectorAll('.quiz-option');
+  const feedback = document.getElementById('quizFeedback');
+  const btnNext = document.getElementById('btnNextQuiz');
+
+  opts.forEach(o => o.disabled = true);
+  opts[q.correct].classList.add('correct');
+
+  if(idx === q.correct) {
+    feedback.className = 'quiz-feedback show ok';
+    feedback.textContent = q.feedbackOk;
+    state.quizCorrects++;
+  } else {
+    opts[idx].classList.add('wrong');
+    feedback.className = 'quiz-feedback show err';
+    feedback.textContent = q.feedbackErr;
+  }
+
+  btnNext.classList.add('show');
+}
+
+function nextQuizQuestion() {
+  const lesson = state.currentLesson;
+  const total = lesson.quiz.questions.length;
+
+  if(state.currentQuizIdx < total - 1) {
+    state.currentQuizIdx++;
+    state.quizAnswered = false;
+    renderQuizQuestion();
+  } else {
+    // Concluiu a aula!
+    completeLesson(lesson);
+  }
+}
+
+// ===================== COMPLETAR AULA =====================
+function completeLesson(lesson) {
+  if(!state.completedLessons.includes(lesson.id)) {
+    state.completedLessons.push(lesson.id);
+    addXP(lesson.xp);
+    showToast(`🎉 +${lesson.xp} XP! Aula concluída!`);
+
+    if(state.completedLessons.length === 1) unlockAchievement('first_lesson');
+    if(state.completedLessons.length >= Math.floor(lessons.length/2)) unlockAchievement('half_way');
+    if(state.completedLessons.length === lessons.length) unlockAchievement('html_hero');
+    if(state.quizCorrects >= 5) unlockAchievement('quiz_master');
+  }
+
+  renderTrail();
+  closeModal();
+}
+
+// ===================== XP =====================
+function addXP(amount) {
+  state.xp += amount;
+  if(state.xp >= 100) unlockAchievement('xp_100');
+  updateXP();
+}
+
+function updateXP() {
+  const maxXP = 100;
+  const lvl = Math.floor(state.xp / maxXP) + 1;
+  const current = state.xp % maxXP;
+
+  document.getElementById('xpFill').style.width = `${(current/maxXP)*100}%`;
+  document.getElementById('xpText').textContent = `${current} / ${maxXP}`;
+  document.getElementById('nivelLabel').textContent = `Nível ${lvl}`;
+}
+
+// ===================== CONQUISTAS =====================
+function unlockAchievement(id) {
+  if(state.unlockedAchievements.includes(id)) return;
+  state.unlockedAchievements.push(id);
+  const ach = achievements.find(a => a.id === id);
+  if(ach) {
+    showToast(`🏆 Conquista desbloqueada: ${ach.name}!`);
+    renderAchievements();
+  }
+}
+
+function renderAchievements() {
+  const grid = document.getElementById('achievementsGrid');
+  grid.innerHTML = achievements.map(a => `
+    <div class="achievement ${state.unlockedAchievements.includes(a.id) ? 'unlocked' : ''}">
+      <div class="ach-icon">${a.icon}</div>
+      <div class="ach-name">${a.name}</div>
+    </div>
+  `).join('');
+}
+
+// ===================== TOAST =====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ===================== SCROLL =====================
+function scrollToTrail() {
+  document.getElementById('trilha').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===================== START =====================
+init();
+</script>
+</body>
+</html>
